@@ -5,7 +5,7 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>monover</ToolCommandName>
     <Authors>julian.liebert@web.de</Authors>
-    <VersionPrefix>0.1.3</VersionPrefix>
+    <VersionPrefix>0.1.4</VersionPrefix>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
     <EnablePackageValidation>true</EnablePackageValidation>
@@ -14,6 +14,7 @@
     <Description>MonoVer is a version management tool designed for mono-repositories and single-project repositories. It automates versioning, changelog updates, and publishing workflows, making it easier to manage and track changes across multiple projects.</Description>
     <PackageTags>versioning,changelog,monorepo,semver,dotnet-tool,NuGet,ci-cd,automation,release-management,package-management,changeset,build-tools,devops</PackageTags>
     <PackageIcon>monover-icon.png</PackageIcon>
+    <VersionSuffix />
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="ApplicationError.fs" />

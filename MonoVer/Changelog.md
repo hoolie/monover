@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [0.1.4] - 2026-12-27
+### Patch
+Fixed init command, auto-create .changesets directory, resolve changesets path relative to root, clear VersionSuffix on release, and add CI/CD pipeline with NuGet trusted publishing.
+
 ## [0.1.3] - 2026-02-07
 ### Patch
 Traverse up in the workdir to find the changesets root directory.
