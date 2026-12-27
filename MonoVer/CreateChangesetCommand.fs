@@ -52,7 +52,13 @@ module CreateChangesetCommand =
             | true -> Guid.NewGuid().ToString()
             | false -> String.trimEnd ".md" rawName
         monad {
-            let! projectRoot = findRoot workdir 
+            let! projectRoot =
+                match findRoot workdir with
+                | Ok root -> Ok root
+                | Error _ ->
+                    let root = Path.GetFullPath workdir
+                    Directory.CreateDirectory(Path.Join(root, ".changesets")) |> ignore
+                    Ok root
             let! impact = SemVerImpact.Parse rawImpact
                             |> Result.mapError ParseImpactError
             let! msProjects = MsProjects.TryLoadFrom projectRoot
@@ -83,7 +89,7 @@ module CreateChangesetCommand =
             | MsProjectsError (MultipleSolutionFilesFoundInWorkdir x) -> CommandError (-6, $"""Found multiple solution file in working directory: {x}""")
             | ParseImpactError (FailedToParseImpact rawImpact) -> CommandError (-8, $"Failed to parse impact: {rawImpact}")
             | ProjectNotFound project -> CommandError (-9, $"Project not found: {project}. Is the VersionPrefix property set?")
-            | ChangesetRootNotFound workdir -> CommandError (-10, $"The .changeset directory was not found in the upwards path of '{workdir}'")
+            | ChangesetRootNotFound workdir -> CommandError (-10, $"The .changesets directory was not found in the upwards path of '{workdir}'")
             )
         
 
