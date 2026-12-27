@@ -25,7 +25,7 @@ let runCommand (command: Parsed<obj>) =
         match command.Value with
         | :? PublishOptions as opts -> (RunPublish opts)
         | :? NewChangesetOption as opts -> CreateChangesetCommand.Run opts
-        | :? InitOptions -> InitCommand.Run()
+        | :? InitOptions as opts -> InitCommand.Run opts
         | _ -> Result.Error(NotImplemented command.TypeInfo.Current.Name)
 
     match result with

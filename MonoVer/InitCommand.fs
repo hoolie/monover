@@ -13,11 +13,14 @@ type InitOptions = {
 
 
 module InitCommand =
-    let Run (): Result<unit,ApplicationError> =
-        if File.Exists(".changesets/config.json") then
+    let Run (options: InitOptions): Result<unit,ApplicationError> =
+        let changesetDir = Path.Join(options.Workdir, ".changesets")
+        let configFile = Path.Join(changesetDir, "config.json")
+        if File.Exists configFile then
             Console.WriteLine("MonoVer is already initialized")
         else
-            Directory.CreateDirectory(".changesets") |> ignore
-            File.WriteAllText(".changeset/config.json", "{}")
+            Directory.CreateDirectory(changesetDir) |> ignore
+            File.WriteAllText(configFile, "{}")
+            Console.WriteLine($"Initialized MonoVer in '{changesetDir}'")
         Ok ()
 
