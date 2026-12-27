@@ -2,10 +2,10 @@ name: CI/CD
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main]
     tags: ['[0-9]*']
   pull_request:
-    branches: [main, develop]
+    branches: [main]
 
 env:
   DOTNET_VERSION: '8.0.407'
