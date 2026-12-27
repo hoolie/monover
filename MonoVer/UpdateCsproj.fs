@@ -10,6 +10,7 @@ let private setVersion  (version: Version) (project: Project)=
    match version with
    | ReleaseVersion prefix ->
             project.SetProperty("VersionPrefix", VersionPrefix.ToString prefix) |> ignore
+            project.SetProperty("VersionSuffix", "") |> ignore
    | PreviewVersion (prefix, VersionSuffix suffix ) ->
             project.SetProperty("VersionPrefix", VersionPrefix.ToString prefix) |> ignore
             project.SetProperty("VersionSuffix", suffix) |> ignore
