@@ -41,9 +41,7 @@
     <PackageReference Include="Microsoft.Extensions.Configuration.CommandLine" Version="8.0.0" />
   </ItemGroup>
   <ItemGroup>
-    <Reference Include="Markdig">
-      <HintPath>..\..\..\.nuget\packages\markdig\0.37.0\lib\net8.0\Markdig.dll</HintPath>
-    </Reference>
+    <PackageReference Include="Markdig" Version="0.37.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\MonoVer.Domain\MonoVer.Domain.fsproj" />
