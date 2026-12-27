@@ -7,8 +7,7 @@ MonoVer is a version management tool designed for mono-repositories and single-p
 - **Automatic Versioning**: Collects changesets and applies version bumps based on semantic rules.
 - **Changelog Management**: Helps track changes efficiently.
 - **Monorepo Support**: Handles multi-package repositories efficiently.
-- **Preview & Release Workflow**: Supports feature branch previews and stable releases.
-- **NuGet Integration**: Publishes packages to NuGet if needed.
+- **Preview Versions**: Supports version suffixes for preview packages (e.g. `--version-suffix beta`).
 
 ## Installation
 
@@ -51,12 +50,12 @@ Creates a new changeset entry.
 monover publish
 ```
 
-Applies all open changesets and publishes the new versions.
+Applies all open changesets, bumps the affected project versions, updates the changelogs and deletes the applied changesets.
 
 ### Display Version Information
 
 ```sh
-monover version
+monover --version
 ```
 
 Displays the current MonoVer version.
