@@ -109,7 +109,7 @@ let RunPublish ({
     monad {
         // get all changesets
         let! changesetRoot = findRoot workdir
-        let changesets = Path.Join(workdir, changesetsPath)
+        let changesets = Path.Join(changesetRoot, changesetsPath)
         let rawChangesets = loadRawChangesets changesets
         // get all projects
         let! solution = loadSolution workdir
@@ -139,5 +139,5 @@ let RunPublish ({
         | UpdateVersionError(FailedToUpdateVersionInFile e) ->
             CommandError(-7, $"Failed to update file {e.Project} to version {Version.toString e.Version} ")
         | ChangesetRootNotFound workdir ->
-            CommandError (-10, $"The .changeset directory was not found in the upwards path of '{workdir}'")
+            CommandError (-10, $"The .changesets directory was not found in the upwards path of '{workdir}'")
         )
