@@ -13,6 +13,7 @@
     <Compile Include="ChangesetSerializeTests.fs" />
     <Compile Include="PublishTests.fs" />
     <Compile Include="ChangesetParserTests.fs" />
+    <Compile Include="Program.fs" />
   </ItemGroup>
 
   <ItemGroup>
