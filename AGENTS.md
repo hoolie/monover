@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-MonoVer is an F#/.NET 8 CLI tool for version management in monorepos (changesets, semantic versioning, changelogs, NuGet publishing).
+MonoVer is an F#/.NET 10 CLI tool for version management in monorepos (changesets, semantic versioning, changelogs, NuGet publishing).
 
 ### Solution Structure
 
@@ -17,7 +17,7 @@ dotnet build MonoVer.sln
 dotnet test MonoVer.sln
 ```
 
-Requires .NET SDK 8.0.407 (see `MonoVer/global.json`).
+Requires .NET SDK 10.0.300 (see `MonoVer/global.json`).
 
 ## Git & Commits
 
